@@ -1,0 +1,3 @@
+SHELL=/bin/sh
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+17 2,14 * * * root /usr/bin/docker run --rm -v /data/xingqun/certs:/etc/letsencrypt -v /data/xingqun/public:/web certbot/certbot renew --quiet && nginx -t && nginx -s reload

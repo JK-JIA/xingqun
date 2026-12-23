@@ -1,0 +1,10 @@
+{
+  "name": "xingqun",
+  "private": true,
+  "scripts": {
+    "test": "python -X utf8 -m unittest discover -s app -v"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0"
+  }
+}

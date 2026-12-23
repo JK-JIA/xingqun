@@ -1,0 +1,19 @@
+services:
+  web:
+    build: ./app
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs: ["/tmp:size=192m,mode=1777"]
+    mem_limit: 1200m
+    pids_limit: 100
+    ports: ["127.0.0.1:18765:18764"]
+    volumes: ["./state:/state"]
+    environment:
+      XQ_HOST: ${XQ_HOST:?Set XQ_HOST to your HTTPS hostname}
+      XQ_STORAGE: /state
+    healthcheck:
+      test: [CMD, python, -c, "import http.client as h;c=h.HTTPConnection('127.0.0.1',18764);c.request('GET','/',headers={'Host':'${XQ_HOST:?Set XQ_HOST to your HTTPS hostname}'});assert c.getresponse().status==200"]
+      interval: 25s
+      timeout: 5s
